@@ -48,8 +48,13 @@ struct SettingsView: View {
     }
 
     private func toggle(_ title: String, isOn: Bool, action: @escaping () -> Void) -> some View {
-        Toggle(title, isOn: Binding(get: { isOn }, set: { if $0 != isOn { action() } }))
-            .toggleStyle(.switch)
-            .controlSize(.small)
+        HStack {
+            Text(title)
+            Spacer(minLength: 12)
+            Toggle(title, isOn: Binding(get: { isOn }, set: { if $0 != isOn { action() } }))
+                .toggleStyle(.switch)
+                .controlSize(.small)
+                .labelsHidden()
+        }
     }
 }
