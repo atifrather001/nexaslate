@@ -9,6 +9,16 @@ struct SettingsView: View {
         VStack(alignment: .leading, spacing: 14) {
             Text("Settings").font(.headline)
 
+            section("Color theme") {
+                Picker("Color theme", selection: Binding(get: { state.theme }, set: { state.setTheme($0) })) {
+                    Text("Automatic (follows light or dark mode)").tag(EditorTheme?.none)
+                    Divider()
+                    ForEach(EditorTheme.all) { Text($0.name).tag(Optional($0)) }
+                }
+                .labelsHidden()
+                .frame(maxWidth: .infinity)
+            }
+
             section("Editor") {
                 toggle("Word wrap", isOn: state.wordWrap, action: state.toggleWordWrap)
                 toggle("Document map", isOn: state.showsMinimap, action: state.toggleMinimap)

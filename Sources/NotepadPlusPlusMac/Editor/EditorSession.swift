@@ -104,6 +104,14 @@ final class EditorSession: NSObject {
         didSet { if changeHistory != oldValue { panes.forEach { $0.lineCountChanged() } } }
     }
     private(set) var showsMinimap = true
+    /// The color theme's id, or nil to follow the Mac's light or dark mode.
+    var themeID: String? {
+        didSet {
+            guard themeID != oldValue else { return }
+            applyPalette()
+            scheduleHighlight()
+        }
+    }
     private var revision = 0
     private(set) var isLoading = false
 
@@ -177,6 +185,7 @@ final class EditorSession: NSObject {
         pane.textView.setSelectedRange(primary.textView.selectedRange())
         pane.apply(spans)
         secondary = pane
+        applyPalette()
         return pane
     }
 
@@ -285,12 +294,30 @@ final class EditorSession: NSObject {
             return
         }
         let requested = revision
-        let appearance = primary.textView.effectiveAppearance
-        let dark = appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
-        SyntaxHighlighter.shared.highlight(text, language: name, dark: dark) { [weak self] spans in
+        SyntaxHighlighter.shared.highlight(text, language: name, theme: highlighterTheme) { [weak self] spans in
             MainActor.assumeIsolated {
                 guard let self, self.revision == requested else { return }
                 self.apply(spans)
+            }
+        }
+    }
+
+    private var highlighterTheme: String {
+        if let themeID { return themeID }
+        let dark = primary.textView.effectiveAppearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
+        return dark ? EditorTheme.automaticDark : EditorTheme.automaticLight
+    }
+
+    /// The theme's background and text colors; the system's own when following light or dark mode.
+    private func applyPalette() {
+        guard let themeID else {
+            panes.forEach { $0.setColors(nil) }
+            return
+        }
+        SyntaxHighlighter.shared.palette(for: themeID) { [weak self] palette in
+            MainActor.assumeIsolated {
+                guard let self, self.themeID == themeID else { return }
+                self.panes.forEach { $0.setColors(palette) }
             }
         }
     }
@@ -439,6 +466,14 @@ final class EditorPane: NSObject, NSTextViewDelegate {
         let y = min(max(lineRect.midY + textView.textContainerOrigin.y - clip.bounds.height / 2, 0), maxY)
         clip.scroll(to: NSPoint(x: clip.bounds.origin.x, y: y))
         scrollView.reflectScrolledClipView(clip)
+    }
+
+    /// A theme's colors, or nil for the system's.
+    func setColors(_ palette: SyntaxHighlighter.Palette?) {
+        textView.backgroundColor = palette?.background ?? .textBackgroundColor
+        textView.textColor = palette?.text ?? .textColor
+        textView.insertionPointColor = palette?.text ?? .textColor
+        scrollView.backgroundColor = textView.backgroundColor
     }
 
     func apply(_ spans: [SyntaxHighlighter.Span]) {

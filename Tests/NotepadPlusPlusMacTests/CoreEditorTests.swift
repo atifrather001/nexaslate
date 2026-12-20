@@ -237,6 +237,32 @@ final class CoreEditorTests: XCTestCase {
         XCTAssertEqual(session.cursorPosition(at: 9).line, 4)
     }
 
+    func testEveryColorThemeExists() throws {
+        let highlightr = try XCTUnwrap(Highlightr())
+        let available = Set(highlightr.availableThemes())
+        for theme in EditorTheme.all + [EditorTheme(id: EditorTheme.automaticDark, name: "", isDark: true)] {
+            XCTAssertTrue(available.contains(theme.id), theme.id)
+            XCTAssertTrue(highlightr.setTheme(to: theme.id), theme.id)
+            // A dark theme has a dark background, and a light one a light background.
+            let background = try XCTUnwrap(highlightr.theme.themeBackgroundColor?.usingColorSpace(.sRGB), theme.id)
+            XCTAssertEqual(background.brightnessComponent < 0.5, theme.isDark, theme.id)
+        }
+    }
+
+    func testChoosingAColorThemeIsRemembered() throws {
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: "NexaslateThemeTests"))
+        defaults.removePersistentDomain(forName: "NexaslateThemeTests")
+        defer { defaults.removePersistentDomain(forName: "NexaslateThemeTests"); NSApp?.appearance = nil }
+        let state = AppState(store: defaults)
+        XCTAssertNil(state.theme)
+        state.setTheme(EditorTheme.named("nord"))
+        XCTAssertEqual(state.activeSession?.themeID, "nord")
+        XCTAssertEqual(AppState(store: defaults).theme?.name, "Nord")
+        state.setTheme(nil)
+        XCTAssertNil(state.activeSession?.themeID)
+        XCTAssertNil(AppState(store: defaults).theme)
+    }
+
     func testCharacterCountOfSelectionOrLine() {
         let session = EditorSession()
         session.load("hello world\r\ncafé 👍🏽\n\nlast")
@@ -268,7 +294,7 @@ final class CoreEditorTests: XCTestCase {
         let text = "// note\nlet greeting = \"hello 😀\"\n"
         for dark in [false, true] {
             let spans: [SyntaxHighlighter.Span] = await withCheckedContinuation { continuation in
-                SyntaxHighlighter.shared.highlight(text, language: "swift", dark: dark) {
+                SyntaxHighlighter.shared.highlight(text, language: "swift", theme: dark ? EditorTheme.automaticDark : EditorTheme.automaticLight) {
                     continuation.resume(returning: $0)
                 }
             }

@@ -42,7 +42,7 @@ final class LanguageTests: XCTestCase {
         ]
         for (language, text) in samples {
             let spans: [SyntaxHighlighter.Span] = await withCheckedContinuation { continuation in
-                SyntaxHighlighter.shared.highlight(text, language: language.highlighterName!, dark: true) {
+                SyntaxHighlighter.shared.highlight(text, language: language.highlighterName!, theme: EditorTheme.automaticDark) {
                     continuation.resume(returning: $0)
                 }
             }

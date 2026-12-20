@@ -20,7 +20,8 @@ A fast, native text and code editor for macOS, inspired by Notepad++. Written in
 - **Macros**: record typing and editing keys, play them back many times, and save them
 - **Status bar** with line and column, line count, and the number of characters selected (or on the current line)
 - **Settings** under the gear at the top right of the window, and **About** beside it
-- Go to Line, zoom, recent files, word wrap, line numbers, and light and dark mode
+- **Color themes** in Settings, such as Dracula, Monokai, Nord, Solarized, GitHub and Tokyo Night, or Automatic to follow light and dark mode
+- Go to Line, zoom, recent files, word wrap and line numbers
 - Careful with your files: keeps their encoding (UTF-8, UTF-8 with BOM, UTF-16, Windows-1252), line endings (LF, CRLF, CR, even mixed), symlinks and permissions, and warns if another app changed a file before you save
 
 ![Nexaslate in light mode with find and replace](docs/slate-light.png)

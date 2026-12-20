@@ -21,6 +21,8 @@ final class AppState: ObservableObject {
     @Published private(set) var showsMinimap = true
     @Published private(set) var showsChangeHistory = true
     @Published private(set) var showsTerminal = false
+    /// The editor's color theme; nil follows the Mac's light or dark mode.
+    @Published private(set) var theme: EditorTheme?
     /// The Settings popover under the gear button at the top right of the window.
     @Published var settingsVisible = false
     /// Where the keyboard should go next. Each request has a new serial, so it's acted on once.
@@ -70,6 +72,7 @@ final class AppState: ObservableObject {
             if store.object(forKey: Keys.changeHistory) != nil {
                 showsChangeHistory = store.bool(forKey: Keys.changeHistory)
             }
+            theme = EditorTheme.named(store.string(forKey: Keys.theme))
             recentFiles = (store.stringArray(forKey: Keys.recentFiles) ?? []).map { URL(fileURLWithPath: $0) }
             if let data = store.data(forKey: Keys.macros),
                let macros = try? JSONDecoder().decode([Macro].self, from: data) { savedMacros = macros }
@@ -78,6 +81,7 @@ final class AppState: ObservableObject {
     }
 
     private enum Keys {
+        static let theme = "colorTheme"
         static let fontSize = "fontSize"
         static let wordWrap = "wordWrap"
         static let minimap = "showMinimap"
@@ -120,6 +124,7 @@ final class AppState: ObservableObject {
         session.setWordWrap(wordWrap)
         session.setFontSize(fontSize)
         session.setShowsMinimap(showsMinimap)
+        session.themeID = theme?.id
         session.onEdit = { [weak self] text, selection in
             guard let self, var changed = self.documents[id] else { return }
             changed.content = text
@@ -256,6 +261,18 @@ final class AppState: ObservableObject {
         showsMinimap.toggle()
         sessions.values.forEach { $0.setShowsMinimap(showsMinimap) }
         store?.set(showsMinimap, forKey: Keys.minimap)
+    }
+
+    func setTheme(_ theme: EditorTheme?) {
+        self.theme = theme
+        sessions.values.forEach { $0.themeID = theme?.id }
+        applyThemeAppearance()
+        store?.set(theme?.id, forKey: Keys.theme)
+    }
+
+    /// A dark theme makes the whole window dark, and a light one light, so the tabs and margins match.
+    func applyThemeAppearance() {
+        NSApp?.appearance = theme.map { NSAppearance(named: $0.isDark ? .darkAqua : .aqua)! }
     }
 
     func zoom(by step: CGFloat) { setFontSize(fontSize + step) }

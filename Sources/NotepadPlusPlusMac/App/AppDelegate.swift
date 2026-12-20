@@ -21,6 +21,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
     func applicationWillFinishLaunching(_ notification: Notification) {
         NSWindow.allowsAutomaticWindowTabbing = false
         NSApp.mainMenu = MainMenu.make(target: self)
+        state.applyThemeAppearance()
         // Before Finder's open requests arrive, so a file opened from Finder becomes the active tab.
         state.reopenTabs()
     }
