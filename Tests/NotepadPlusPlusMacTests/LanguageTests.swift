@@ -63,8 +63,8 @@ final class AboutTests: XCTestCase {
         let licenses = AboutNexaslate.licensesText()
         XCTAssertTrue(licenses.hasPrefix("Nexaslate\n\nMIT License"))
         XCTAssertTrue(licenses.contains("Copyright (c) 2026 NexaSecure Cloud and AI"))
-        XCTAssertEqual(AboutNexaslate.repository.absoluteString, "https://github.com/atifrather001/slate")
-        XCTAssertEqual(AboutNexaslate.issues.absoluteString, "https://github.com/atifrather001/slate/issues")
+        XCTAssertEqual(AboutNexaslate.repository.absoluteString, "https://github.com/atifrather001/nexaslate")
+        XCTAssertEqual(AboutNexaslate.issues.absoluteString, "https://github.com/atifrather001/nexaslate/issues")
     }
 
     /// The versions shown in About must match what Nexaslate is actually built with.

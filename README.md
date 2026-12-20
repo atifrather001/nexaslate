@@ -61,8 +61,8 @@ Requires macOS 14 Sonoma or later, on Apple silicon or Intel.
 You need Xcode 15 or later.
 
 ```bash
-git clone https://github.com/atifrather001/slate.git
-cd slate
+git clone https://github.com/atifrather001/nexaslate.git
+cd nexaslate
 swift build                 # or open Package.swift in Xcode and press ⌘R
 swift test
 ./Scripts/build-app.sh      # makes .build/app/Nexaslate.app

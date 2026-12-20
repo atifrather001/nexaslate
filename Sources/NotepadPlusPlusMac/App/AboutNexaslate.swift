@@ -4,10 +4,10 @@ import SwiftUI
 /// What the About window and Help menu say about Nexaslate.
 enum AboutNexaslate {
     static let publisher = "NexaSecure Cloud and AI"
-    static let repository = URL(string: "https://github.com/atifrather001/slate")!
-    static let releases = URL(string: "https://github.com/atifrather001/slate/releases")!
-    static let issues = URL(string: "https://github.com/atifrather001/slate/issues")!
-    static let license = URL(string: "https://github.com/atifrather001/slate/blob/main/LICENSE")!
+    static let repository = URL(string: "https://github.com/atifrather001/nexaslate")!
+    static let releases = URL(string: "https://github.com/atifrather001/nexaslate/releases")!
+    static let issues = URL(string: "https://github.com/atifrather001/nexaslate/issues")!
+    static let license = URL(string: "https://github.com/atifrather001/nexaslate/blob/main/LICENSE")!
 
     static let summary = "A fast, native text and code editor for macOS. Tabs, syntax highlighting, "
         + "split view, Git and a built-in terminal, inspired by Notepad++."
