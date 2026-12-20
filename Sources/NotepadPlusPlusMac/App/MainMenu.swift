@@ -29,11 +29,13 @@ enum MainMenu {
             return item
         }
 
-        menu("Slate", [
-            command("About Slate", #selector(AppDelegate.showAbout)),
+        menu("Nexaslate", [
+            command("About Nexaslate", #selector(AppDelegate.showAbout)),
             .separator(),
-            standard("Hide Slate", #selector(NSApplication.hide(_:)), "h"),
-            standard("Quit Slate", #selector(NSApplication.terminate(_:)), "q"),
+            command("Settings…", #selector(AppDelegate.showSettings), ","),
+            .separator(),
+            standard("Hide Nexaslate", #selector(NSApplication.hide(_:)), "h"),
+            standard("Quit Nexaslate", #selector(NSApplication.terminate(_:)), "q"),
         ])
         menu("File", [
             command("New", #selector(AppDelegate.newFile), "n"),
@@ -151,10 +153,10 @@ enum MainMenu {
             command("Previous Tab", #selector(AppDelegate.previousTab), "[", [.command, .shift]),
             command("Next Tab", #selector(AppDelegate.nextTab), "]", [.command, .shift]),
             .separator(),
-            command("Slate", #selector(AppDelegate.showWindow), "1"),
+            command("Nexaslate", #selector(AppDelegate.showWindow), "1"),
         ])
         menu("Help", [
-            command("Slate on GitHub", #selector(AppDelegate.openRepository)),
+            command("Nexaslate on GitHub", #selector(AppDelegate.openRepository)),
             command("Check for Updates…", #selector(AppDelegate.openReleases)),
             command("Report an Issue…", #selector(AppDelegate.openIssues)),
         ])

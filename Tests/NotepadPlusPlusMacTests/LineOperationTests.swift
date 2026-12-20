@@ -158,7 +158,7 @@ final class ChangeHistoryTests: XCTestCase {
 
 @MainActor
 final class WindowBehaviorTests: XCTestCase {
-    func testClosingTheWindowClosesFilesAndKeepsSlateRunning() throws {
+    func testClosingTheWindowClosesFilesAndKeepsNexaslateRunning() throws {
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: folder) }

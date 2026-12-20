@@ -19,6 +19,27 @@ struct TabBarView: View {
             }
             .buttonStyle(.plain)
             .help("New File (⌘N)")
+            Divider().frame(height: 18).padding(.horizontal, 4)
+            Button {
+                state.settingsVisible.toggle()
+            } label: {
+                Image(systemName: "gearshape").frame(width: 28, height: 28).contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .help("Settings (⌘,)")
+            .accessibilityLabel("Settings")
+            .popover(isPresented: $state.settingsVisible, arrowEdge: .bottom) {
+                SettingsView(state: state)
+            }
+            Button {
+                AboutNexaslate.show()
+            } label: {
+                Image(systemName: "info.circle").frame(width: 28, height: 28).contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .help("About Nexaslate")
+            .accessibilityLabel("About Nexaslate")
+            .padding(.trailing, 6)
         }
         .frame(height: 36)
         .background(Color(nsColor: .windowBackgroundColor))

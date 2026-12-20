@@ -17,6 +17,10 @@ struct StatusBar: View {
                 let cursor = session.cursorPosition(at: document.selectionRange.location)
                 Text("Ln \(cursor.line), Col \(cursor.column)")
                 Text("\(session.lineStarts.count) lines")
+                let characters = session.characterCount(for: document.selectionRange)
+                Text(characters.isSelection ? "Sel \(characters.count) chars" : "Line \(characters.count) chars")
+                    .monospacedDigit()
+                    .help(characters.isSelection ? "Characters selected" : "Characters on the current line")
                 if let git = state.git[document.id] {
                     Label(git.branch, systemImage: "arrow.triangle.branch")
                         .help("Git branch")

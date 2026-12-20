@@ -237,6 +237,23 @@ final class CoreEditorTests: XCTestCase {
         XCTAssertEqual(session.cursorPosition(at: 9).line, 4)
     }
 
+    func testCharacterCountOfSelectionOrLine() {
+        let session = EditorSession()
+        session.load("hello world\r\ncafé 👍🏽\n\nlast")
+        // No selection: the cursor's line, without its line ending.
+        XCTAssertEqual(session.characterCount(for: NSRange(location: 3, length: 0)).count, 11)
+        XCTAssertFalse(session.characterCount(for: NSRange(location: 3, length: 0)).isSelection)
+        // An accented letter and an emoji with a skin tone each count as one character.
+        XCTAssertEqual(session.characterCount(for: NSRange(location: 13, length: 0)).count, 6)
+        XCTAssertEqual(session.characterCount(for: NSRange(location: 23, length: 0)).count, 0)
+        XCTAssertEqual(session.characterCount(for: NSRange(location: 28, length: 0)).count, 4)
+        // A selection, which can span lines.
+        let selected = session.characterCount(for: NSRange(location: 0, length: 5))
+        XCTAssertEqual(selected.count, 5)
+        XCTAssertTrue(selected.isSelection)
+        XCTAssertEqual(session.characterCount(for: NSRange(location: 6, length: 7)).count, 6)  // "world\r\n": CRLF is one character
+    }
+
     func testEveryLanguageExistsInHighlighter() throws {
         let highlightr = try XCTUnwrap(Highlightr())
         let supported = Set(highlightr.supportedLanguages())

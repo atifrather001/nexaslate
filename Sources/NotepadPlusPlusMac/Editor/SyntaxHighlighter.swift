@@ -11,7 +11,7 @@ final class SyntaxHighlighter {
     static let shared = SyntaxHighlighter()
     static let maximumLength = 300_000
 
-    private let queue = DispatchQueue(label: "Slate.highlighting", qos: .userInitiated)
+    private let queue = DispatchQueue(label: "Nexaslate.highlighting", qos: .userInitiated)
     private var engine: Highlightr?
     private var themeName: String?
 

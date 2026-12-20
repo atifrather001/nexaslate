@@ -54,20 +54,20 @@ final class LanguageTests: XCTestCase {
 @MainActor
 final class AboutTests: XCTestCase {
     func testAboutDetails() throws {
-        XCTAssertEqual(AboutSlate.publisher, "NexaSecure Cloud and AI")
-        XCTAssertTrue(AboutSlate.copyright.hasSuffix("NexaSecure Cloud and AI"))
-        let info = AboutSlate.versionInfo
-        XCTAssertTrue(info.hasPrefix("Slate "))
+        XCTAssertEqual(AboutNexaslate.publisher, "NexaSecure Cloud and AI")
+        XCTAssertTrue(AboutNexaslate.copyright.hasSuffix("NexaSecure Cloud and AI"))
+        let info = AboutNexaslate.versionInfo
+        XCTAssertTrue(info.hasPrefix("Nexaslate "))
         XCTAssertTrue(info.contains("SwiftTerm "))
         XCTAssertTrue(info.contains("macOS "))
-        let licenses = AboutSlate.licensesText()
-        XCTAssertTrue(licenses.hasPrefix("Slate\n\nMIT License"))
+        let licenses = AboutNexaslate.licensesText()
+        XCTAssertTrue(licenses.hasPrefix("Nexaslate\n\nMIT License"))
         XCTAssertTrue(licenses.contains("Copyright (c) 2026 NexaSecure Cloud and AI"))
-        XCTAssertEqual(AboutSlate.repository.absoluteString, "https://github.com/atifrather001/slate")
-        XCTAssertEqual(AboutSlate.issues.absoluteString, "https://github.com/atifrather001/slate/issues")
+        XCTAssertEqual(AboutNexaslate.repository.absoluteString, "https://github.com/atifrather001/slate")
+        XCTAssertEqual(AboutNexaslate.issues.absoluteString, "https://github.com/atifrather001/slate/issues")
     }
 
-    /// The versions shown in About must match what Slate is actually built with.
+    /// The versions shown in About must match what Nexaslate is actually built with.
     func testLibraryVersionsMatchPackageResolved() throws {
         let resolved = URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
@@ -80,7 +80,7 @@ final class AboutTests: XCTestCase {
                let version = state["version"] as? String { versions[identity] = version }
         }
         let identities = ["SwiftTerm": "swiftterm", "Highlightr": "highlightr", "Swift Collections": "swift-collections"]
-        for library in AboutSlate.libraries {
+        for library in AboutNexaslate.libraries {
             XCTAssertEqual(versions[identities[library.name]!], library.version, library.name)
         }
     }
@@ -97,7 +97,7 @@ final class AboutTests: XCTestCase {
             .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
             .appendingPathComponent("LICENSE")
         let squash = { (s: String) in s.split(whereSeparator: \.isWhitespace).joined(separator: " ") }
-        XCTAssertEqual(squash(AboutSlate.slateLicense), squash(try String(contentsOf: file, encoding: .utf8)))
+        XCTAssertEqual(squash(AboutNexaslate.appLicense), squash(try String(contentsOf: file, encoding: .utf8)))
     }
 
     func testHelpMenu() throws {
@@ -105,7 +105,7 @@ final class AboutTests: XCTestCase {
         let menu = MainMenu.make(target: delegate)
         XCTAssertEqual(menu.items.last?.title, "Help")
         XCTAssertEqual(menu.items.last?.submenu?.items.map(\.title),
-                       ["Slate on GitHub", "Check for Updates…", "Report an Issue…"])
+                       ["Nexaslate on GitHub", "Check for Updates…", "Report an Issue…"])
         XCTAssertEqual(menu.items.first?.submenu?.items.first?.action, #selector(AppDelegate.showAbout))
     }
 }

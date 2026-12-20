@@ -24,7 +24,7 @@ final class TerminalController: NSObject, LocalProcessTerminalViewDelegate {
         view.font = .monospacedSystemFont(ofSize: fontSize, weight: .regular)
         if !isRunning {
             var environment = Terminal.getEnvironmentVariables(termName: "xterm-256color")
-            environment.append("TERM_PROGRAM=Slate")
+            environment.append("TERM_PROGRAM=Nexaslate")
             let shell = Self.shell
             // A leading dash makes it a login shell, which reads the user's profile.
             view.startProcess(executable: shell, args: [], environment: environment,

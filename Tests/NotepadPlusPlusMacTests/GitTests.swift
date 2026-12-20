@@ -61,7 +61,7 @@ final class GitTests: XCTestCase {
         try process.run()
         let expected = String(decoding: pipe.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self)
         process.waitUntilExit()
-        // Git adds the nearest "function" line after a hunk header; Slate doesn't.
+        // Git adds the nearest "function" line after a hunk header; Nexaslate doesn't.
         let gitHunks = expected.components(separatedBy: "\n").drop { !$0.hasPrefix("@@") }
             .map { $0.hasPrefix("@@") ? String($0[..<$0.range(of: "@@", options: .backwards)!.upperBound]) : $0 }
             .joined(separator: "\n")

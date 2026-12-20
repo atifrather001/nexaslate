@@ -225,6 +225,22 @@ final class EditorSession: NSObject {
         return (line, location - lineStarts[line - 1] + 1)
     }
 
+    /// The characters shown in the status bar: those selected, or on the cursor's line when nothing is.
+    /// Counted as a person would, so an emoji or an accented letter is one character.
+    func characterCount(for selection: NSRange) -> (count: Int, isSelection: Bool) {
+        let text = storage.string as NSString
+        if selection.length > 0, NSMaxRange(selection) <= text.length {
+            return (text.substring(with: selection).count, true)
+        }
+        let starts = lineStarts
+        let line = lineNumber(at: min(selection.location, text.length))
+        let start = starts[line - 1]
+        var end = line < starts.count ? starts[line] : text.length
+        // Leave out the line ending (LF, CR or CRLF).
+        while end > start, [10, 13].contains(text.character(at: end - 1)) { end -= 1 }
+        return (text.substring(with: NSRange(location: start, length: end - start)).count, false)
+    }
+
     @objc private func storageEdited() { cachedLineStarts = nil }
 
     // MARK: From the panes

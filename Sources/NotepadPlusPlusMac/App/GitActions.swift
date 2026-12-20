@@ -125,7 +125,7 @@ final class GitActions {
             if let failure { return show(failure) }
             if !skipped.isEmpty {
                 alert("Some open files changed on disk but weren't reloaded.",
-                      detail: "\(skipped.joined(separator: ", ")) has unsaved edits in Slate. Saving will overwrite the version from Git.")
+                      detail: "\(skipped.joined(separator: ", ")) has unsaved edits in Nexaslate. Saving will overwrite the version from Git.")
             }
         }
     }

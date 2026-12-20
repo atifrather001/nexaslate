@@ -1,6 +1,6 @@
 #!/bin/zsh
-# Builds .build/app/Slate.app. It does not install it.
-# To update the installed app: quit it, then copy the result over /Applications/Slate.app.
+# Builds .build/app/Nexaslate.app. It does not install it.
+# To update the installed app: quit it, then copy the result over /Applications/Nexaslate.app.
 set -euo pipefail
 cd "${0:A:h}/.."
 
@@ -11,13 +11,13 @@ fi
 arches=(--arch arm64 --arch x86_64)
 swift build -c release "${arches[@]}"
 bin="$(swift build -c release "${arches[@]}" --show-bin-path)"
-app=".build/app/Slate.app"
+app=".build/app/Nexaslate.app"
 
 rm -rf "$app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources/Licenses"
-cp "$bin/NotepadPlusPlusMac" "$app/Contents/MacOS/Slate"
-# Debug symbols aren't needed to run Slate and would nearly double its size.
-strip -S -x "$app/Contents/MacOS/Slate" 2>/dev/null
+cp "$bin/NotepadPlusPlusMac" "$app/Contents/MacOS/Nexaslate"
+# Debug symbols aren't needed to run Nexaslate and would nearly double its size.
+strip -S -x "$app/Contents/MacOS/Nexaslate" 2>/dev/null
 cp Sources/NotepadPlusPlusMac/Resources/Info.plist "$app/Contents/Info.plist"
 cp Resources/AppIcon.icns "$app/Contents/Resources/"
 # Each package's resources, such as Highlightr's languages and themes.

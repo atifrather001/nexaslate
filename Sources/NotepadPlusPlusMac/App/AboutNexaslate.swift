@@ -1,8 +1,8 @@
 import AppKit
 import SwiftUI
 
-/// What the About window and Help menu say about Slate.
-enum AboutSlate {
+/// What the About window and Help menu say about Nexaslate.
+enum AboutNexaslate {
     static let publisher = "NexaSecure Cloud and AI"
     static let repository = URL(string: "https://github.com/atifrather001/slate")!
     static let releases = URL(string: "https://github.com/atifrather001/slate/releases")!
@@ -12,7 +12,7 @@ enum AboutSlate {
     static let summary = "A fast, native text and code editor for macOS. Tabs, syntax highlighting, "
         + "split view, Git and a built-in terminal, inspired by Notepad++."
 
-    /// The libraries built into Slate, at the versions in Package.resolved (a test keeps these in step).
+    /// The libraries built into Nexaslate, at the versions in Package.resolved (a test keeps these in step).
     static let libraries: [(name: String, version: String, license: String)] = [
         ("SwiftTerm", "1.99.3", "MIT"),
         ("Highlightr", "2.3.0", "MIT"),
@@ -39,16 +39,16 @@ enum AboutSlate {
         uname(&machine)
         let architecture = withUnsafeBytes(of: &machine.machine) { String(decoding: $0.prefix { $0 != 0 }, as: UTF8.self) }
         return [
-            "Slate \(version)" + (build.map { " (\($0))" } ?? ""),
+            "Nexaslate \(version)" + (build.map { " (\($0))" } ?? ""),
             libraries.prefix(2).map { "\($0.name) \($0.version)" }.joined(separator: " · "),
             libraries.dropFirst(2).map { "\($0.name) \($0.version)" }.joined(separator: " · ") + " · highlight.js",
             "macOS \(os.majorVersion).\(os.minorVersion).\(os.patchVersion) (\(architecture))",
         ].joined(separator: "\n")
     }
 
-    /// Slate's own license, then each bundled library's.
+    /// Nexaslate's own license, then each bundled library's.
     static func licensesText() -> String {
-        var sections = ["Slate\n\n" + slateLicense]
+        var sections = ["Nexaslate\n\n" + appLicense]
         if let folder = Bundle.main.resourceURL?.appendingPathComponent("Licenses"),
            let names = try? FileManager.default.contentsOfDirectory(atPath: folder.path) {
             for name in names.sorted() {
@@ -65,7 +65,7 @@ enum AboutSlate {
         return sections.joined(separator: "\n\n" + String(repeating: "─", count: 40) + "\n\n")
     }
 
-    static let slateLicense = """
+    static let appLicense = """
     MIT License
 
     Copyright (c) 2026 NexaSecure Cloud and AI
@@ -150,18 +150,18 @@ struct AboutView: View {
                 .resizable()
                 .frame(width: 96, height: 96)
                 .padding(.top, 44)
-            Text("Slate")
+            Text("Nexaslate")
                 .font(.system(size: 22, weight: .semibold))
                 .padding(.top, 14)
-            Text("Version \(AboutSlate.version)")
+            Text("Version \(AboutNexaslate.version)")
                 .font(.system(size: 13))
                 .foregroundStyle(.secondary)
                 .padding(.top, 4)
-            Text("An App by \(AboutSlate.publisher)")
+            Text("An App by \(AboutNexaslate.publisher)")
                 .font(.system(size: 14, weight: .medium))
                 .foregroundStyle(accent)
                 .padding(.top, 18)
-            Text(AboutSlate.summary)
+            Text(AboutNexaslate.summary)
                 .font(.system(size: 13))
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -171,14 +171,14 @@ struct AboutView: View {
                 .padding(.top, 10)
 
             HStack(spacing: 8) {
-                linkButton("GitHub", systemImage: "globe") { NSWorkspace.shared.open(AboutSlate.repository) }
-                linkButton("Report issue", systemImage: "ladybug") { NSWorkspace.shared.open(AboutSlate.issues) }
-                linkButton("Licenses", systemImage: "doc.text") { AboutSlate.showLicenses() }
+                linkButton("GitHub", systemImage: "globe") { NSWorkspace.shared.open(AboutNexaslate.repository) }
+                linkButton("Report issue", systemImage: "ladybug") { NSWorkspace.shared.open(AboutNexaslate.issues) }
+                linkButton("Licenses", systemImage: "doc.text") { AboutNexaslate.showLicenses() }
             }
             .padding(.horizontal, 24)
             .padding(.top, 22)
 
-            Text(AboutSlate.versionInfo)
+            Text(AboutNexaslate.versionInfo)
                 .font(.system(size: 11, design: .monospaced))
                 .foregroundStyle(.secondary)
                 .lineSpacing(4)
@@ -192,7 +192,7 @@ struct AboutView: View {
 
             Button {
                 NSPasteboard.general.clearContents()
-                NSPasteboard.general.setString(AboutSlate.versionInfo, forType: .string)
+                NSPasteboard.general.setString(AboutNexaslate.versionInfo, forType: .string)
                 copied.value = true
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { copied.value = false }
             } label: {
@@ -207,11 +207,11 @@ struct AboutView: View {
             Spacer(minLength: 20)
 
             VStack(spacing: 5) {
-                Text(AboutSlate.copyright)
+                Text(AboutNexaslate.copyright)
                 HStack(spacing: 4) {
                     Text("Free and open source under the MIT License.")
                     Button {
-                        NSWorkspace.shared.open(AboutSlate.repository)
+                        NSWorkspace.shared.open(AboutNexaslate.repository)
                     } label: {
                         HStack(spacing: 2) {
                             Text("Source")

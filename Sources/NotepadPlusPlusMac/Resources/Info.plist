@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>Slate</string>
+	<string>Nexaslate</string>
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>
@@ -29,7 +29,7 @@
 		</dict>
 	</array>
 	<key>CFBundleExecutable</key>
-	<string>Slate</string>
+	<string>Nexaslate</string>
 	<key>CFBundleIconFile</key>
 	<string>AppIcon</string>
 	<key>CFBundleIdentifier</key>
@@ -37,13 +37,13 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>Slate</string>
+	<string>Nexaslate</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.2.2</string>
+	<string>1.3.0</string>
 	<key>CFBundleVersion</key>
-	<string>10</string>
+	<string>11</string>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.developer-tools</string>
 	<key>LSMinimumSystemVersion</key>
@@ -56,21 +56,21 @@
 		<false/>
 	</dict>
 	<key>NSDesktopFolderUsageDescription</key>
-	<string>Slate needs access to your desktop to open and save files.</string>
+	<string>Nexaslate needs access to your desktop to open and save files.</string>
 	<key>NSDocumentsFolderUsageDescription</key>
-	<string>Slate needs access to your documents to open and save files.</string>
+	<string>Nexaslate needs access to your documents to open and save files.</string>
 	<key>NSDownloadsFolderUsageDescription</key>
-	<string>Slate needs access to your downloads to open and save files.</string>
+	<string>Nexaslate needs access to your downloads to open and save files.</string>
 	<key>NSHighResolutionCapable</key>
 	<true/>
 	<key>NSHumanReadableCopyright</key>
 	<string>© 2026 NexaSecure Cloud and AI</string>
 	<key>NSNetworkVolumesUsageDescription</key>
-	<string>Slate needs access to network volumes to open and save files.</string>
+	<string>Nexaslate needs access to network volumes to open and save files.</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 	<key>NSRemovableVolumesUsageDescription</key>
-	<string>Slate needs access to external volumes to open and save files.</string>
+	<string>Nexaslate needs access to external volumes to open and save files.</string>
 	<key>NSSupportsAutomaticGraphicsSwitching</key>
 	<true/>
 </dict>

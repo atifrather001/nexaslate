@@ -5,7 +5,7 @@ import SwiftUI
 final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMenuItemValidation, NSMenuDelegate {
     let state: AppState
 
-    /// Pass nil in tests, so they never touch Slate's or the test runner's settings.
+    /// Pass nil in tests, so they never touch Nexaslate's or the test runner's settings.
     init(store: UserDefaults? = .standard) {
         state = AppState(store: store)
         super.init()
@@ -29,7 +29,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1000, height: 700),
                               styleMask: [.titled, .closable, .miniaturizable, .resizable],
                               backing: .buffered, defer: false)
-        window.title = "Slate"
+        window.title = "Nexaslate"
         window.isReleasedWhenClosed = false
         window.contentMinSize = NSSize(width: 640, height: 400)
         window.contentView = NSHostingView(rootView: ContentView(state: state, files: files))
@@ -41,7 +41,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
         NSApp.activate(ignoringOtherApps: true)
     }
 
-    // Commits, branch switches and edits made elsewhere show up when you come back to Slate.
+    // Commits, branch switches and edits made elsewhere show up when you come back to Nexaslate.
     func applicationDidBecomeActive(_ notification: Notification) {
         state.refreshAllGit()
     }
@@ -59,7 +59,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
     }
 
     // Like other Mac apps, closing the window closes its files (asking about unsaved ones first)
-    // and leaves Slate running. Files are opened again from the menus or the Dock menu.
+    // and leaves Nexaslate running. Files are opened again from the menus or the Dock menu.
     func windowShouldClose(_ sender: NSWindow) -> Bool {
         if files.closeAll() { sender.orderOut(nil) }
         return false
@@ -74,7 +74,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
 
     var isWindowVisible: Bool { window?.isVisible ?? false }
 
-    // Clicking the Dock icon with no window open just brings Slate forward; it doesn't open a file.
+    // Clicking the Dock icon with no window open just brings Nexaslate forward; it doesn't open a file.
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
         flag
     }
@@ -214,10 +214,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
     @objc func toggleSplit() { state.toggleSplit() }
     @objc func toggleMinimap() { state.toggleMinimap() }
     @objc func showChanges() { state.showChanges() }
-    @objc func showAbout() { AboutSlate.show() }
-    @objc func openRepository() { NSWorkspace.shared.open(AboutSlate.repository) }
-    @objc func openReleases() { NSWorkspace.shared.open(AboutSlate.releases) }
-    @objc func openIssues() { NSWorkspace.shared.open(AboutSlate.issues) }
+    @objc func showAbout() { AboutNexaslate.show() }
+    @objc func showSettings() {
+        showWindow()
+        state.settingsVisible = true
+    }
+    @objc func openRepository() { NSWorkspace.shared.open(AboutNexaslate.repository) }
+    @objc func openReleases() { NSWorkspace.shared.open(AboutNexaslate.releases) }
+    @objc func openIssues() { NSWorkspace.shared.open(AboutNexaslate.issues) }
     @objc func toggleTerminal() { state.toggleTerminal() }
     @objc func openTerminalHere() { state.openTerminalInFileFolder() }
     @objc func gitCommit() { gitActions.commit() }

@@ -21,6 +21,8 @@ final class AppState: ObservableObject {
     @Published private(set) var showsMinimap = true
     @Published private(set) var showsChangeHistory = true
     @Published private(set) var showsTerminal = false
+    /// The Settings popover under the gear button at the top right of the window.
+    @Published var settingsVisible = false
     /// Where the keyboard should go next. Each request has a new serial, so it's acted on once.
     @Published private(set) var focusRequest = FocusRequest(target: .editor, serial: 0)
 
