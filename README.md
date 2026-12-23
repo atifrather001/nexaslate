@@ -2,7 +2,9 @@
 
 # Nexaslate
 
-A fast, native text and code editor for macOS, inspired by Notepad++. Written in Swift with AppKit and SwiftUI.
+**[Download Nexaslate](https://atifrather001.github.io/nexaslate/)**
+
+A fast, native, free and open source text and code editor for macOS, inspired by Notepad++. Written in Swift with AppKit and SwiftUI.
 
 ![Nexaslate in dark mode with a split view, document map and change history](docs/slate-dark.png)
 
