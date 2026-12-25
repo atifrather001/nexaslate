@@ -5,7 +5,6 @@ import SwiftUI
 enum AboutNexaslate {
     static let publisher = "NexaSecure Cloud and AI"
     static let repository = URL(string: "https://github.com/atifrather001/nexaslate")!
-    static let releases = URL(string: "https://github.com/atifrather001/nexaslate/releases")!
     static let issues = URL(string: "https://github.com/atifrather001/nexaslate/issues")!
     static let license = URL(string: "https://github.com/atifrather001/nexaslate/blob/main/LICENSE")!
 
@@ -94,7 +93,7 @@ enum AboutNexaslate {
     @MainActor
     static func show() {
         if aboutWindow == nil {
-            let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 460, height: 610),
+            let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 460, height: 650),
                                   styleMask: [.titled, .closable, .fullSizeContentView],
                                   backing: .buffered, defer: false)
             window.titlebarAppearsTransparent = true
@@ -177,6 +176,9 @@ struct AboutView: View {
             }
             .padding(.horizontal, 24)
             .padding(.top, 22)
+            linkButton("Check for Updates", systemImage: "arrow.down.circle") { UpdateWindow.shared.check() }
+                .padding(.horizontal, 24)
+                .padding(.top, 8)
 
             Text(AboutNexaslate.versionInfo)
                 .font(.system(size: 11, design: .monospaced))
@@ -228,7 +230,7 @@ struct AboutView: View {
             .multilineTextAlignment(.center)
             .padding(.bottom, 22)
         }
-        .frame(width: 460, height: 610)
+        .frame(width: 460, height: 650)
     }
 
     private func linkButton(_ title: String, systemImage: String, action: @escaping () -> Void) -> some View {
