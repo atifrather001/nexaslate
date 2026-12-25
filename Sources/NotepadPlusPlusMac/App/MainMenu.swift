@@ -31,6 +31,7 @@ enum MainMenu {
 
         menu("Nexaslate", [
             command("About Nexaslate", #selector(AppDelegate.showAbout)),
+            command("Check for Updates…", #selector(AppDelegate.checkForUpdates)),
             .separator(),
             command("Settings…", #selector(AppDelegate.showSettings), ","),
             .separator(),
@@ -157,7 +158,7 @@ enum MainMenu {
         ])
         menu("Help", [
             command("Nexaslate on GitHub", #selector(AppDelegate.openRepository)),
-            command("Check for Updates…", #selector(AppDelegate.openReleases)),
+            command("Check for Updates…", #selector(AppDelegate.checkForUpdates)),
             command("Report an Issue…", #selector(AppDelegate.openIssues)),
         ])
         return main

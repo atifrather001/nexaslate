@@ -221,7 +221,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
         state.settingsVisible = true
     }
     @objc func openRepository() { NSWorkspace.shared.open(AboutNexaslate.repository) }
-    @objc func openReleases() { NSWorkspace.shared.open(AboutNexaslate.releases) }
+    @objc func checkForUpdates() { UpdateWindow.shared.check() }
     @objc func openIssues() { NSWorkspace.shared.open(AboutNexaslate.issues) }
     @objc func toggleTerminal() { state.toggleTerminal() }
     @objc func openTerminalHere() { state.openTerminalInFileFolder() }

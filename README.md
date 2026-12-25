@@ -36,6 +36,8 @@ A fast, native, free and open source text and code editor for macOS, inspired by
    - Open **System Settings > Privacy & Security**, scroll down to the message about Nexaslate, and click **Open Anyway**.
    - Confirm, and Nexaslate opens normally from then on.
 
+To update later, choose **Nexaslate > Check for Updates…**. It downloads the newest version, checks the file is intact and opens it; quit Nexaslate, then drag the new one onto **Applications** and choose **Replace**. Nexaslate only contacts GitHub for this when you click. Versions up to 1.3.0 open the Releases page instead.
+
 Requires macOS 14 Sonoma or later, on Apple silicon or Intel.
 
 ## Keyboard shortcuts
