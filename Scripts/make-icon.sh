@@ -6,7 +6,7 @@ cd "${0:A:h}/.."
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-sips -z 960 960 Resources/AppIcon-source.png --out "$work/inner.png" >/dev/null
+sips -z 900 900 Resources/AppIcon-source.png --out "$work/inner.png" >/dev/null
 sips -p 1024 1024 "$work/inner.png" --out "$work/icon_1024.png" >/dev/null
 
 set=$work/AppIcon.iconset
